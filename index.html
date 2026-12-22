@@ -1,1 +1,203 @@
 
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="O TO RAN PRO AI Khmer Video Translator and Editor">
+  <title>O TO RAN PRO</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="logo">OT</div>
+  <div>
+    <h1>O TO RAN PRO</h1>
+    <p>AI Video • Khmer Translation • Voice Cover</p>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="panel">
+    <h2>🎬 កាត់វីដេអូ 9:16 ពេញ Pro</h2>
+
+    <label for="videoFile">📂 ជ្រើសរើសវីដេអូ</label>
+    <input id="videoFile" type="file" accept="video/*">
+
+    <div class="video-frame">
+      <video id="videoPreview" controls playsinline></video>
+      <div id="videoTitle" class="video-title"></div>
+      <div id="blurOverlay" class="blur-overlay"></div>
+      <div id="khmerOverlay" class="khmer-overlay"></div>
+    </div>
+
+    <div class="button-row">
+      <button id="backBtn">⏪ -1s</button>
+      <button id="playBtn">▶ ចាក់វីដេអូ</button>
+      <button id="forwardBtn">⏩ +1s</button>
+    </div>
+
+    <div class="grid">
+      <div>
+        <label>ពេលចាប់ផ្ដើម (វិនាទី)</label>
+        <input id="startTime" type="number" value="0" min="0">
+      </div>
+      <div>
+        <label>ពេលបញ្ចប់ (វិនាទី)</label>
+        <input id="endTime" type="number" value="0" min="0">
+      </div>
+    </div>
+
+    <label>រយៈពេលកាត់ជាផ្នែក</label>
+    <select id="chunkDuration">
+      <option value="30">30 វិនាទី</option>
+      <option value="60">1 នាទី</option>
+    </select>
+
+    <button id="splitBtn" class="primary">
+      ✂️ បែងចែកវីដេអូជាផ្នែក
+    </button>
+
+    <div id="chunkList"></div>
+  </section>
+
+  <section class="panel">
+    <h2>🤖 អក្សរខ្មែរជំនួយស្វ័យប្រវត្តិ</h2>
+
+    <label>អត្ថបទខ្មែរ</label>
+    <textarea id="khmerText" rows="3"
+      placeholder="អត្ថបទខ្មែរដែលត្រូវបង្ហាញ..."></textarea>
+
+    <button id="subtitleBtn" class="primary">
+      ✨ បង្ហាញអក្សរខ្មែរ
+    </button>
+
+    <label>ដាក់ឯកសារ Subtitle</label>
+    <input id="srtFile" type="file" accept=".srt,.vtt">
+
+    <div id="subtitleStatus" class="status">
+      រង់ចាំវីដេអូ
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>🏷️ ចំណងជើងរឿងក្នុងវីដេអូ</h2>
+
+    <label>ចំណងជើងរឿង</label>
+    <input id="titleInput" type="text"
+      placeholder="បញ្ចូលចំណងជើងរឿង">
+
+    <label>ទីតាំងចំណងជើង</label>
+    <select id="titlePosition">
+      <option value="left">ជ្រុងខាងលើឆ្វេង</option>
+      <option value="center">កណ្ដាលខាងលើ</option>
+      <option value="right">ជ្រុងខាងលើស្ដាំ</option>
+    </select>
+
+    <button id="titleBtn">📌 បង្ហាញចំណងជើង</button>
+  </section>
+
+  <section class="panel">
+    <h2>🔍 ព្រិលអក្សរចិន និងអង់គ្លេស</h2>
+
+    <label>របៀបព្រិល</label>
+    <select id="blurMode">
+      <option value="auto">ព្រិលតាមប្រវែងតួអក្សរ</option>
+      <option value="fixed">Fixed Blur</option>
+      <option value="solid">Solid Box</option>
+    </select>
+
+    <label>កម្រិតព្រិល</label>
+    <input id="blurLevel" type="range"
+      min="0" max="100" value="98">
+
+    <label>ទីតាំង Y</label>
+    <input id="blurY" type="range"
+      min="0" max="100" value="70">
+
+    <label>ទទឹងអតិបរមា</label>
+    <input id="blurWidth" type="range"
+      min="10" max="100" value="86">
+
+    <label>កម្ពស់តំបន់អក្សរ</label>
+    <input id="blurHeight" type="range"
+      min="1" max="40" value="10">
+
+    <button id="blurBtn">🔍 បង្ហាញការកំណត់ព្រិល</button>
+
+    <p class="hint">
+      ការចាប់អក្សរដោយ OCR និងព្រិលតាមតួអក្សរត្រូវការ AI Backend។
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>🎙️ AI Khmer Voice Cover</h2>
+
+    <label>ជ្រើសរើសសំឡេង</label>
+    <select id="voiceType">
+      <option value="male">សំឡេងខ្មែរប្រុស</option>
+      <option value="female">សំឡេងខ្មែរស្រី</option>
+    </select>
+
+    <label>សំឡេងដើម</label>
+    <select id="originalAudio">
+      <option value="music">រក្សាតន្ត្រីផ្ទៃក្រោយ</option>
+      <option value="off">បិទសំឡេងដើមទាំងអស់</option>
+    </select>
+
+    <button id="voiceBtn" class="primary">
+      🎙️ បង្កើតសំឡេងខ្មែរ AI
+    </button>
+
+    <div id="voiceStatus" class="status">
+      រង់ចាំដំណើរការ
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>🔑 Gemini API Keys</h2>
+
+    <div id="keyList">
+      <input type="password" class="apiKey"
+        placeholder="បញ្ចូល Gemini API Key">
+    </div>
+
+    <div class="button-row">
+      <button id="addKeyBtn">➕ បន្ថែម Key</button>
+      <button id="saveKeysBtn">💾 រក្សាទុក</button>
+    </div>
+    <p class="hint">
+      សម្រាប់ការប្រើប្រាស់ពិត Key ត្រូវរក្សាទុកនៅ Server
+      មិនគួរបង្ហាញក្នុង Browser។
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>📥 នាំចេញវីដេអូ MP4</h2>
+
+    <button id="processBtn" class="primary">
+      ✨ ចាប់ផ្ដើមបកប្រែវីដេអូ
+    </button>
+
+    <button id="downloadBtn" disabled>
+      📥 ទាញយក MP4
+    </button>
+
+    <div id="processStatus" class="status">
+      រង់ចាំវីដេអូ
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  O TO RAN PRO • AI KHMER VIDEO EDITOR
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
