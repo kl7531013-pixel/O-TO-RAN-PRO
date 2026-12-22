@@ -1,1 +1,13 @@
 
+services:
+  - type: web
+    name: o-to-ran-pro
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3000"
